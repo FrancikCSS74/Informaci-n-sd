@@ -1,21 +1,31 @@
 # Info SD
 
-Proyecto Android para consultar el espacio y el estado de la memoria interna y de las tarjetas SD.
+App Android en Kotlin y Jetpack Compose para consultar la memoria interna y las tarjetas SD del teléfono.
 
-## Alcance previsto
+## Funcionalidad
 
-- Lectura de volúmenes mediante `StorageManager`.
-- Espacio total, libre y utilizado.
-- Estimación del tiempo hasta quedarse sin espacio a partir de mediciones guardadas.
-- La estimación no mide el desgaste físico de las tarjetas SD, porque Android no expone esa información.
+- Lista los volúmenes detectados mediante `StorageManager`.
+- Muestra estado, ruta, capacidad total, espacio usado y espacio libre.
+- Guarda mediciones localmente y estima el tiempo hasta quedarse sin espacio.
+- Indica cuando todavía no hay datos suficientes para hacer una estimación.
+- No requiere permisos especiales ni conecta a la red.
+
+## Limitación importante
+
+Android no expone el desgaste físico, los ciclos de escritura ni la salud de una tarjeta SD. En esta app, «vida útil» significa el tiempo estimado hasta quedarse sin espacio, no la vida física de la tarjeta.
+
+## Cómo funciona la estimación
+
+La app guarda el espacio libre de cada volumen cada vez que se abre o se actualiza. Para calcular una estimación necesita al menos dos mediciones separadas por más de una hora y una disminución del espacio libre. Con esos datos calcula el consumo medio diario y el tiempo restante hasta que se agote el espacio.
 
 ## Requisitos
 
-- Android 10 (API 29) o superior.
-- Android Studio con JDK 17.
+- Android 11 (API 30) o superior.
+- JDK 17 para compilar.
 
-## Compilación
+## Compilación y pruebas
 
 ```bash
+./gradlew testDebugUnitTest
 ./gradlew assembleDebug
 ```
